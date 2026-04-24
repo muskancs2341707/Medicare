@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medicare Healthcare Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand">Medicare<span>Health</span></a>
+        <nav class="main-nav">
+          <a href="#doctors">Doctors</a>
+          <a href="#pharmacy">Pharmacy</a>
+          <a href="#orders">Orders</a>
+          <a href="#profile">Profile</a>
+          <button class="btn btn-secondary" id="auth-btn">Login</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Trusted healthcare experience</p>
+          <h1>Book appointments, order medicine, and manage your health records in one place.</h1>
+          <p>Medicare Healthcare is a polished patient-first platform built with HTML, CSS and JavaScript. Fully responsive, interactive, and easy to extend.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="start-booking">Book Appointment</button>
+            <a href="#doctors" class="btn btn-outline">Explore Doctors</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="stat-card">
+              <span>4.9/5</span>
+              <p>Patient satisfaction</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1580281657521-5b79720d5c11?auto=format&fit=crop&w=900&q=80" alt="Healthcare" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features container">
+      <article class="feature-card">
+        <i class="fa-solid fa-calendar-check"></i>
+        <h3>Book Appointments</h3>
+        <p>Reserve consultation slots with top specialists in seconds.</p>
+      </article>
+      <article class="feature-card">
+        <i class="fa-solid fa-capsules"></i>
+        <h3>Order Medicines</h3>
+        <p>Browse medicines, add to cart, and place orders with order tracking.</p>
+      </article>
+      <article class="feature-card">
+        <i class="fa-solid fa-file-medical"></i>
+        <h3>Upload Prescriptions</h3>
+        <p>Upload prescription images or PDFs and keep your records safe.</p>
+      </article>
+      <article class="feature-card">
+        <i class="fa-solid fa-user-doctor"></i>
+        <h3>Doctor Profiles</h3>
+        <p>Search by specialization, rating, and availability.</p>
+      </article>
+    </section>
+
+    <section class="container doctors-section" id="doctors">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Available Doctors</p>
+          <h2>Find the best medical experts for your care</h2>
+        </div>
+        <div class="section-actions">
+          <input type="search" id="doctor-search" placeholder="Search doctors or specialty" />
+          <select id="doctor-filter">
+            <option value="all">All specialties</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Dermatology">Dermatology</option>
+            <option value="Pediatrics">Pediatrics</option>
+            <option value="Physiotherapy">Physiotherapy</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards-grid" id="doctor-list"></div>
+    </section>
+
+    <section class="container pharmacy-section" id="pharmacy">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Medicine Store</p>
+          <h2>Order health essentials delivered to your door</h2>
+        </div>
+        <div class="section-actions">
+          <input type="search" id="medicine-search" placeholder="Search medicines" />
+          <select id="medicine-filter">
+            <option value="all">All categories</option>
+            <option value="Pain Relief">Pain Relief</option>
+            <option value="Vitamins">Vitamins</option>
+            <option value="Allergy">Allergy</option>
+            <option value="Digestive">Digestive</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards-grid" id="medicine-list"></div>
+    </section>
+
+    <section class="container orders-section" id="orders">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Order Tracking</p>
+          <h2>Your bookings and prescriptions in one place</h2>
+        </div>
+        <button class="btn btn-secondary" id="open-prescription-modal">Upload Prescription</button>
+      </div>
+      <div class="order-panels">
+        <div class="orders-panel">
+          <h3>Upcoming Appointments</h3>
+          <div id="booking-list" class="panel-list"></div>
+        </div>
+        <div class="orders-panel">
+          <h3>Medicine Orders</h3>
+          <div id="order-list" class="panel-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container profile-section" id="profile">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Your profile</p>
+          <h2>Manage account and health records</h2>
+        </div>
+        <button class="btn btn-secondary" id="edit-profile-btn">Edit Profile</button>
+      </div>
+      <div class="profile-card">
+        <div class="profile-row"><span>Name</span><strong id="profile-name">Guest Patient</strong></div>
+        <div class="profile-row"><span>Email</span><strong id="profile-email">Not signed in</strong></div>
+        <div class="profile-row"><span>Phone</span><strong id="profile-phone">—</strong></div>
+        <div class="profile-row"><span>Address</span><strong id="profile-address">—</strong></div>
+        <div class="profile-row"><span>Uploaded Prescriptions</span><strong id="profile-prescriptions">0</strong></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a href="#home" class="brand footer-brand">Medicare<span>Health</span></a>
+          <p>Reliable digital healthcare for appointments, medicine delivery, and medical records.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#doctors">Doctors</a>
+          <a href="#pharmacy">Pharmacy</a>
+          <a href="#orders">Orders</a>
+          <a href="#profile">Profile</a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 Medicare Healthcare. Built with HTML, CSS & JavaScript.</p>
+    </footer>
+
+    <div class="modal" id="auth-modal">
+      <div class="modal-panel">
+        <button class="modal-close" id="close-auth-modal"><i class="fa-solid fa-xmark"></i></button>
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-tab="login">Login</button>
+          <button class="tab-btn" data-tab="register">Register</button>
+        </div>
+        <div class="auth-forms">
+          <form id="login-form" class="auth-form active">
+            <h2>Welcome Back</h2>
+            <input type="email" id="login-email" placeholder="Email" required />
+            <input type="password" id="login-password" placeholder="Password" required />
+            <button type="submit" class="btn btn-primary">Login</button>
+          </form>
+          <form id="register-form" class="auth-form">
+            <h2>Create Your Account</h2>
+            <input type="text" id="register-name" placeholder="Full Name" required />
+            <input type="email" id="register-email" placeholder="Email" required />
+            <input type="password" id="register-password" placeholder="Password" required />
+            <button type="submit" class="btn btn-primary">Register</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="appointment-modal">
+      <div class="modal-panel">
+        <button class="modal-close" id="close-appointment-modal"><i class="fa-solid fa-xmark"></i></button>
+        <h2>Book Appointment</h2>
+        <form id="appointment-form" class="booking-form">
+          <input type="text" id="appointment-doctor" placeholder="Doctor name" readonly />
+          <input type="date" id="appointment-date" required />
+          <select id="appointment-slot" required>
+            <option value="">Choose time slot</option>
+            <option value="09:00 AM">09:00 AM</option>
+            <option value="11:00 AM">11:00 AM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="04:00 PM">04:00 PM</option>
+          </select>
+          <textarea id="appointment-notes" placeholder="Notes for doctor"></textarea>
+          <button type="submit" class="btn btn-primary">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="prescription-modal">
+      <div class="modal-panel">
+        <button class="modal-close" id="close-prescription-modal"><i class="fa-solid fa-xmark"></i></button>
+        <h2>Upload Prescription</h2>
+        <form id="prescription-form" class="upload-form">
+          <input type="file" id="prescription-file" accept="image/*,.pdf" required />
+          <textarea id="prescription-note" placeholder="Add a note or instruction"></textarea>
+          <button type="submit" class="btn btn-primary">Upload File</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

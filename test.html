@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Test</title>
+</head>
+<body>
+    <h1>Simple Test Page</h1>
+    <p>Protocol: <span id="protocol"></span></p>
+    <p>API Base: <span id="api-base"></span></p>
+    <button onclick="testConnection()">Test API</button>
+    <div id="result"></div>
+
+    <script>
+        const API_BASE = (window.location.protocol === 'file:') ?
+            'http://localhost:3001/api' :
+            window.location.protocol + '//' + window.location.hostname + ':3001/api';
+
+        document.getElementById('protocol').textContent = window.location.protocol;
+        document.getElementById('api-base').textContent = API_BASE;
+
+        async function testConnection() {
+            document.getElementById('result').innerHTML = 'Testing...';
+            try {
+                const response = await fetch(API_BASE + '/employees');
+                const data = await response.json();
+                document.getElementById('result').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('result').innerHTML = '<p style="color:red">Error: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>

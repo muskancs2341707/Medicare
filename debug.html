@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Platform Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🔍 HR Platform Debug Test</h1>
+
+    <div class="test-section info">
+        <h3>Environment Info</h3>
+        <p><strong>Protocol:</strong> <span id="protocol"></span></p>
+        <p><strong>Hostname:</strong> <span id="hostname"></span></p>
+        <p><strong>Port:</strong> <span id="port"></span></p>
+        <p><strong>Full URL:</strong> <span id="fullurl"></span></p>
+        <p><strong>API_BASE:</strong> <span id="api-base"></span></p>
+    </div>
+
+    <div class="test-section">
+        <h3>API Connectivity Test</h3>
+        <button onclick="testAPI('/employees')">Test Employees API</button>
+        <button onclick="testAPI('/analytics/metrics')">Test Analytics API</button>
+        <button onclick="testAllAPIs()">Test All APIs</button>
+        <div id="api-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Application Load Test</h3>
+        <button onclick="testAppLoad()">Test Full App Load</button>
+        <div id="app-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Instructions</h3>
+        <p><strong>If tests fail:</strong></p>
+        <ol>
+            <li>Make sure backend is running: <code>npm start</code></li>
+            <li>Access this page at: <code>http://localhost:3001/debug.html</code></li>
+            <li>Not at: <code>file://...</code></li>
+            <li>Check browser console (F12) for errors</li>
+        </ol>
+    </div>
+
+    <script>
+        // API Base URL - same as main app
+        const API_BASE = (window.location.protocol === 'file:') ?
+            'http://localhost:3001/api' :
+            window.location.protocol + '//' + window.location.hostname + ':3001/api';
+
+        // Display environment info
+        document.getElementById('protocol').textContent = window.location.protocol;
+        document.getElementById('hostname').textContent = window.location.hostname;
+        document.getElementById('port').textContent = window.location.port || '80/443';
+        document.getElementById('fullurl').textContent = window.location.href;
+        document.getElementById('api-base').textContent = API_BASE;
+
+        async function apiRequest(endpoint) {
+            const url = `${API_BASE}${endpoint}`;
+            console.log(`Testing API: ${url}`);
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${data.error || 'Unknown error'}`);
+                }
+
+                return { success: true, data, status: response.status };
+            } catch (error) {
+                console.error(`API Error:`, error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        async function testAPI(endpoint) {
+            const resultsDiv = document.getElementById('api-results');
+            resultsDiv.innerHTML = '<p>Testing...</p>';
+
+            const result = await apiRequest(endpoint);
+
+            if (result.success) {
+                resultsDiv.innerHTML = `
+                    <div class="success">
+                        <h4>✅ API Test Successful</h4>
+                        <p><strong>Endpoint:</strong> ${endpoint}</p>
+                        <p><strong>Status:</strong> ${result.status}</p>
+                        <p><strong>Data:</strong> ${Array.isArray(result.data) ? `${result.data.length} items` : 'Object'}</p>
+                        <pre>${JSON.stringify(result.data, null, 2).substring(0, 500)}...</pre>
+                    </div>
+                `;
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="error">
+                        <h4>❌ API Test Failed</h4>
+                        <p><strong>Endpoint:</strong> ${endpoint}</p>
+                        <p><strong>Error:</strong> ${result.error}</p>
+                        <p><strong>Check:</strong> Is backend running? (npm start)</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function testAllAPIs() {
+            const endpoints = ['/employees', '/evaluations', '/decisions', '/analytics/metrics'];
+            const resultsDiv = document.getElementById('api-results');
+            resultsDiv.innerHTML = '<p>Testing all APIs...</p>';
+
+            const results = await Promise.all(endpoints.map(async (endpoint) => {
+                const result = await apiRequest(endpoint);
+                return { endpoint, ...result };
+            }));
+
+            const html = results.map(result => {
+                if (result.success) {
+                    return `
+                        <div class="success" style="margin: 10px 0;">
+                            <h5>✅ ${result.endpoint}</h5>
+                            <p>${Array.isArray(result.data) ? `${result.data.length} items` : 'OK'}</p>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="error" style="margin: 10px 0;">
+                            <h5>❌ ${result.endpoint}</h5>
+                            <p>${result.error}</p>
+                        </div>
+                    `;
+                }
+            }).join('');
+
+            resultsDiv.innerHTML = html;
+        }
+
+        async function testAppLoad() {
+            const resultsDiv = document.getElementById('app-results');
+            resultsDiv.innerHTML = '<p>Loading application...</p>';
+
+            try {
+                // Simulate the main app load process
+                console.log('🚀 Starting app load test...');
+
+                const [employees, evaluations, decisions] = await Promise.all([
+                    apiRequest('/employees'),
+                    apiRequest('/evaluations'),
+                    apiRequest('/decisions')
+                ]);
+
+                console.log('✅ App load test successful');
+
+                resultsDiv.innerHTML = `
+                    <div class="success">
+                        <h4>✅ Application Load Successful!</h4>
+                        <p><strong>Employees:</strong> ${employees.success ? employees.data.length : 'Failed'}</p>
+                        <p><strong>Evaluations:</strong> ${evaluations.success ? evaluations.data.length : 'Failed'}</p>
+                        <p><strong>Decisions:</strong> ${decisions.success ? decisions.data.length : 'Failed'}</p>
+                        <p><strong>Next:</strong> <a href="index.html">Go to Main Application</a></p>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('❌ App load test failed:', error);
+                resultsDiv.innerHTML = `
+                    <div class="error">
+                        <h4>❌ Application Load Failed</h4>
+                        <p><strong>Error:</strong> ${error.message}</p>
+                        <p><strong>Solution:</strong> Make sure backend is running (npm start)</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Auto-run basic test on page load
+        window.addEventListener('load', () => {
+            console.log('🔍 Debug page loaded');
+            console.log('📡 API_BASE:', API_BASE);
+        });
+    </script>
+</body>
+</html>
